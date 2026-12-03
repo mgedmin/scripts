@@ -1,0 +1,15 @@
+#!/bin/sh
+if [ -x ~/.cargo/bin/fd ]; then
+    exec ~/.cargo/bin/fd "$@"
+elif [ -x /usr/lib/cargo/bin/fd ]; then
+    exec /usr/lib/cargo/bin/fd "$@"
+elif [ -x /data/data/com.termux/files/usr/bin/fd ]; then
+    exec /data/data/com.termux/files/usr/bin/fd "$@"
+elif [ -d /data/data/com.termux/files/usr/bin ]; then
+    echo "fd is not installed, pkg install fd" 1>&2
+    exit 1
+else
+    echo "fd is not installed, sudo apt install fd-find" 1>&2
+    echo "or cargo install fd" 1>&2
+    exit 1
+fi
