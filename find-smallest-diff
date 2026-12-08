@@ -1,0 +1,45 @@
+#!/usr/bin/python3
+"""
+Find the closest version of a file from a sea of candidates
+
+Synopsis:
+    find-smallest-diff file candidate1 candidate2 [...]
+
+"""
+
+import argparse
+import pathlib
+import subprocess
+
+
+parser = argparse.ArgumentParser(
+    description=__doc__.partition('Synopsis:')[0].strip()
+)
+parser.add_argument("file", type=pathlib.Path)
+parser.add_argument("candidates", nargs='+', type=pathlib.Path)
+parser.add_argument(
+    "-v", "--verbose", action="store_true", help="verbose output"
+)
+
+
+def diffsize(file1: pathlib.Path, file2: pathlib.Path) -> int:
+    return subprocess.run(['diff', '-u', '--', str(file1), str(file2)],
+                          capture_output=True).stdout.count(b'\n')
+
+
+def main() -> None:
+    args = parser.parse_args()
+    sizes = sorted([
+        (diffsize(args.file, candidate), candidate)
+        for candidate in args.candidates
+        if candidate != args.file
+    ])
+    if args.verbose:
+        for size, candidate in sizes:
+            print(f"{size}\t{candidate}")
+    else:
+        print(sizes[0][1])
+
+
+if __name__ == "__main__":
+    main()
