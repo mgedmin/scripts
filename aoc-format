@@ -21,6 +21,19 @@ import textwrap
 
 LIST_PREFIX = re.compile('^    ([A-Z]|[0-9]+[:.]|[0-9]+.*[.]$)')
 
+HEADER = re.compile(
+    "^\n+Advent of Code\n\n"
+    r".*?"
+    r"^(?=--- Day \d+:)",
+    flags=re.MULTILINE | re.DOTALL
+)
+
+TRAILER = re.compile(re.escape(
+    "\nTo begin, get your puzzle input.\n\n"
+    "Answer:\n\n"
+    "You can also [Shareon Bluesky Mastodon] this puzzle.\n"
+))
+
 
 def probably_list(p: str) -> bool:
     lines = p.splitlines()
@@ -49,6 +62,8 @@ def main() -> None:
         return
 
     text = sys.stdin.read()
+    text = HEADER.sub('', text)
+    text = TRAILER.sub('', text)
     paragraphs = text.rstrip().split('\n\n')
 
     for n, p in enumerate(paragraphs):
