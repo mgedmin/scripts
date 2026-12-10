@@ -148,7 +148,8 @@ def main() -> None:
 
     info = docker_inspect(ui, args.image)
     if not info:
-        sys.exit(f'Image {args.image} not found')
+        suggestion = ', maybe try with --pull' if not args.pull else ''
+        sys.exit(f'Image {args.image} not found{suggestion}')
 
     if not args.output_dir:
         args.output_dir = args.image.rpartition('/')[-1]
