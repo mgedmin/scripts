@@ -10,6 +10,7 @@ Synopsis:
 import argparse
 import pathlib
 import subprocess
+import sys
 
 
 parser = argparse.ArgumentParser(
@@ -29,6 +30,9 @@ def diffsize(file1: pathlib.Path, file2: pathlib.Path) -> int:
 
 def main() -> None:
     args = parser.parse_args()
+    for f in [args.file, *args.candidates]:
+        if not f.exists():
+            sys.exit(f"{f} does not exist")
     sizes = sorted([
         (diffsize(args.file, candidate), candidate)
         for candidate in args.candidates
