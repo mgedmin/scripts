@@ -28,11 +28,11 @@ HEADER = re.compile(
     flags=re.MULTILINE | re.DOTALL
 )
 
-TRAILER = re.compile(re.escape(
+TRAILER = re.compile(
     "\nTo begin, get your puzzle input.\n\n"
     "Answer:\n\n"
-    "You can also [Shareon Bluesky Mastodon] this puzzle.\n"
-))
+    r"You can also \[Share.*?\] this puzzle.\n"
+)
 
 
 def probably_list(p: str) -> bool:
